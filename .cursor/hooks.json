@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "python .cursor/hooks/log_token_usage.py"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "python .cursor/hooks/log_token_usage.py"
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": "python .cursor/hooks/log_token_usage.py"
+      }
+    ],
+    "stop": [
+      {
+        "command": "python .cursor/hooks/log_token_usage.py"
+      }
+    ],
+    "preCompact": [
+      {
+        "command": "python .cursor/hooks/log_token_usage.py"
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "python .cursor/hooks/log_token_usage.py"
+      }
+    ]
+  }
+}

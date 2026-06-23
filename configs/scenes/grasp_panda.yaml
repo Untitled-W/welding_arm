@@ -1,0 +1,56 @@
+version: 1
+name: grasp_table_panda
+
+init:
+  settle_steps: 30
+
+scene:
+  robot:
+    id: panda
+  layout:
+    table:
+      center: [0.8, 0.0, 0.225]
+      half_size: [0.6, 1.0, 0.05]
+  objects:
+    - name: power_drill
+      asset: power_drill
+      pose:
+        position: [0.45, 0.2, 0.3775]
+        euler_deg: [0.0, 0.0, 0.0]
+
+task:
+  type: joint_goal
+  start_qpos:
+    joint1: 0.0
+    joint2: -0.785
+    joint3: 0.0
+    joint4: -2.356
+    joint5: 0.0
+    joint6: 1.571
+    joint7: 0.785
+  goal_qpos:
+    joint1: 0.35
+    joint2: -0.55
+    joint3: 0.15
+    joint4: -2.1
+    joint5: 0.05
+    joint6: 1.45
+    joint7: 0.65
+
+planning:
+  algorithm: rrt_connect
+  joint_names:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+    - joint7
+  step_size: 0.12
+  max_iterations: 4000
+  goal_bias: 0.15
+
+execution:
+  steps_per_waypoint: 10
+  gui: true

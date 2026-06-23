@@ -1,0 +1,56 @@
+version: 1
+name: grasp_table_galbot
+
+init:
+  settle_steps: 30
+
+scene:
+  robot:
+    id: galbot
+  layout:
+    table:
+      center: [0.8, 0.0, 0.225]
+      half_size: [0.6, 1.0, 0.05]
+  objects:
+    - name: power_drill
+      asset: power_drill
+      pose:
+        position: [0.45, 0.2, 0.3775]
+        euler_deg: [0.0, 0.0, 0.0]
+
+task:
+  type: joint_goal
+  start_qpos:
+    left_arm_joint1: -1.005
+    left_arm_joint2: -1.188
+    left_arm_joint3: -0.395
+    left_arm_joint4: -1.744
+    left_arm_joint5: -1.347
+    left_arm_joint6: -0.360
+    left_arm_joint7: -0.989
+  goal_qpos:
+    left_arm_joint1: -0.85
+    left_arm_joint2: -1.05
+    left_arm_joint3: -0.25
+    left_arm_joint4: -1.55
+    left_arm_joint5: -1.15
+    left_arm_joint6: -0.15
+    left_arm_joint7: -0.75
+
+planning:
+  algorithm: rrt_connect
+  joint_names:
+    - left_arm_joint1
+    - left_arm_joint2
+    - left_arm_joint3
+    - left_arm_joint4
+    - left_arm_joint5
+    - left_arm_joint6
+    - left_arm_joint7
+  step_size: 0.1
+  max_iterations: 5000
+  goal_bias: 0.15
+
+execution:
+  steps_per_waypoint: 10
+  gui: true

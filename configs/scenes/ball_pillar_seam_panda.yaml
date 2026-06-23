@@ -1,0 +1,66 @@
+version: 1
+name: ball_pillar_seam_panda
+
+init:
+  settle_steps: 0
+
+scene:
+  preset: ball_pillar_support
+  preset_params:
+    ball_center: [0.70, 0.0, 0.56]
+    ball_radius: 0.12
+    pillar_radius: 0.016
+    latitude_deg: -45
+    pillar_tilt_deg: 45
+    base_outward_extra: 0.24
+    num_pillars: 4
+    azimuth_offset_deg: 45
+  robot:
+    id: panda
+  layout:
+    table:
+      center: [0.75, 0.0, 0.225]
+      half_size: [0.55, 0.55, 0.05]
+
+task:
+  type: seam_trace
+  num_closest_pillars: 2
+  samples_per_circle: 24
+  tcp_offset: 0.11
+  ee_body: link7
+  return_to_start: true
+  require_full_circle: true
+  start_qpos:
+    joint1: 0.25
+    joint2: -0.45
+    joint3: 0.0
+    joint4: -2.0
+    joint5: 0.0
+    joint6: 1.55
+    joint7: 0.80
+
+planning:
+  algorithm: rrt_connect
+  joint_names:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+    - joint7
+  step_size: 0.08
+  max_iterations: 8000
+  bridge_max_iterations: 12000
+  long_distance_threshold: 0.10
+  collision_check_resolution: 8
+  penetration_tolerance: 0.002
+
+execution:
+  steps_per_waypoint: 8
+  gui: true
+  show_planned_path: true
+  path_viz_mode: full
+  playback_speed: 1.0
+  densify_max_joint_step: 0.02
+  ctrl_settle_steps: 80
